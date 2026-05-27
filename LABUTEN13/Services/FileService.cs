@@ -13,22 +13,18 @@ namespace LABUTEN13.Services
     public static class FileService
     {
         private static string path = "LABUTEN13.json";
-
         public static void Save(List<Product> products)
         {
             var json = JsonSerializer.Serialize(products, new JsonSerializerOptions
             {
                 WriteIndented = true
             });
-
             File.WriteAllText(path, json);
         }
-
         public static List<Product> Load()
         {
             if (!File.Exists(path))
                 return new List<Product>();
-
             var json = File.ReadAllText(path);
             return JsonSerializer.Deserialize<List<Product>>(json) ?? new List<Product>();
         }
