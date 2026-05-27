@@ -14,7 +14,6 @@ namespace LABUTEN13.ViewModels
     public class MainViewModel : INotifyPropertyChanged
     {
         public ObservableCollection<Product> Products { get; set; }
-
         private decimal totalLoss;
         public decimal TotalLoss
         {
@@ -25,22 +24,18 @@ namespace LABUTEN13.ViewModels
                 OnPropertyChanged(nameof(TotalLoss));
             }
         }
-
         public RelayCommand AddCommand { get; }
         public RelayCommand SaveCommand { get; }
         public RelayCommand LoadCommand { get; }
         public RelayCommand CalculateLossCommand { get; }
-
         public MainViewModel()
         {
             Products = new ObservableCollection<Product>();
-
             AddCommand = new RelayCommand(_ => Add());
             SaveCommand = new RelayCommand(_ => FileService.Save(Products.ToList()));
             LoadCommand = new RelayCommand(_ => Load());
             CalculateLossCommand = new RelayCommand(_ => Calculate());
         }
-
         private void Add()
         {
             Products.Add(new Product
@@ -52,23 +47,19 @@ namespace LABUTEN13.ViewModels
                 Price = 100
             });
         }
-
         private void Load()
         {
             Products.Clear();
             foreach (var p in FileService.Load())
                 Products.Add(p);
         }
-
         private void Calculate()
         {
             int year = System.DateTime.Now.Year;
-
             TotalLoss = Products
                 .Where(p => year - p.Year > 5)
                 .Sum(p => p.Price * p.Quantity);
         }
-
         public event PropertyChangedEventHandler PropertyChanged;
 
         private void OnPropertyChanged(string name)
